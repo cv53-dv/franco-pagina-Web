@@ -27,6 +27,16 @@ Lo más reciente va arriba.
 - **Página 404** (`frontend/404.html`): con el logo, «Volver al inicio» y
   WhatsApp, y `noindex`. Usa rutas absolutas para verse bien en cualquier URL.
   Netlify, Cloudflare Pages y Vercel la sirven solas.
+- **Analítica con Umami Cloud** (sin cookies, sin banner):
+  - El script está en `index.html` y `404.html`. Falta pegar el ID del sitio en
+    lugar de `PEGAR-ID-DE-UMAMI` (ver `DEPLOY.md`).
+  - Cada enlace a WhatsApp lleva `data-wa="<ubicación>"` y `js/analytics.js`
+    manda el evento `whatsapp` con esa ubicación. El formulario de Contacto
+    manda `contacto-formulario` y el tipo de proyecto (nunca el nombre ni el
+    mensaje).
+  - Probado con un Umami simulado: los 18 puntos (17 enlaces y el formulario)
+    mandan su evento.
+  - Cloudflare Web Analytics se descartó porque no registra clics.
 
 ---
 

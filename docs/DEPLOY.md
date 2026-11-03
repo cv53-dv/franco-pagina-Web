@@ -53,3 +53,40 @@ Alternativa sin Git: `npm run build` y arrastrá la carpeta `frontend/` a
 - Corré **Lighthouse** (DevTools → Lighthouse) sobre la URL de producción y
   revisá Performance / SEO / Accesibilidad / Best Practices.
 - Registrá el sitio en **Google Search Console** y enviá `sitemap.xml`.
+
+---
+
+## Analítica (Umami Cloud)
+
+El sitio ya trae el script de Umami y el registro de clics a WhatsApp. Umami no
+usa cookies, así que no hace falta banner de consentimiento. Para activarlo:
+
+1. Creá una cuenta gratis en <https://cloud.umami.is>.
+2. **Settings → Websites → Add website**: nombre «FRANCO — Digital Studio»,
+   dominio `francodigitalstudio.com`.
+3. Copiá el **Website ID** y pegalo en lugar de `PEGAR-ID-DE-UMAMI` en
+   `frontend/index.html` y `frontend/404.html`.
+4. Publicá. Desde localhost no se cuenta nada (`data-domains`), así que se prueba
+   en producción: tocá un botón de WhatsApp y mirá **Events** en Umami.
+
+### Qué se mide
+
+Cada clic a WhatsApp manda el evento `whatsapp` con el dato `ubicacion`:
+
+| Ubicación | Botón |
+|---|---|
+| `hero` | Botón verde del hero |
+| `servicio-landing`, `servicio-corporativo`, `servicio-sistema`, `servicio-integracion`, `servicio-seo`, `servicio-publicacion` | «Consultar por este servicio» de cada servicio |
+| `proceso` | Botón al final de Proceso |
+| `proyecto-wicomm`, `proyecto-nova`, `proyecto-elite-gym`, `proyecto-restaurant` | «Quiero algo así» de cada proyecto |
+| `nosotros` | Botón de Nosotros |
+| `contacto-formulario` | Envío del formulario (también manda `tipo`: el tipo de proyecto elegido) |
+| `contacto-telefono` | Número en «Otros canales» de Contacto |
+| `footer-boton`, `footer-telefono` | Botón y número del footer |
+| `boton-flotante` | Botón flotante |
+| `pagina-404` | Botón de la página 404 |
+
+En Umami: **Events → whatsapp → ubicacion** muestra cuántos clics tuvo cada botón.
+
+Para un enlace nuevo a WhatsApp, agregale `data-wa="<ubicación>"`. Sin ese
+atributo igual se cuenta, pero como `sin-etiqueta`.

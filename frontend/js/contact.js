@@ -1,6 +1,9 @@
 // Formulario de contacto: arma el mensaje de WhatsApp con los datos
-// elegidos, lo muestra en vivo y al enviar abre el chat. No guarda ni
-// envía nada a ningún servidor: el mensaje sale desde el WhatsApp del visitante.
+// elegidos, lo muestra en vivo y al enviar abre el chat. Los datos del
+// formulario no se guardan ni se envían a ningún servidor: el mensaje sale
+// desde el WhatsApp del visitante. A la analítica solo va el tipo de proyecto.
+import { trackWhatsApp } from "./analytics.js";
+
 const contactForm = document.querySelector("[data-contact-form]");
 
 if (contactForm) {
@@ -72,6 +75,8 @@ contactForm.addEventListener("submit", (e) => {
     if (missingType) { contactForm.querySelector('[name="type"]').focus(); return; }
 
     const url = `https://wa.me/${PHONE}?text=${encodeURIComponent(buildMessage())}`;
+
+    trackWhatsApp("contacto-formulario", { tipo: contactForm.elements.type.value });
 
     window.open(url, "_blank", "noopener");
 

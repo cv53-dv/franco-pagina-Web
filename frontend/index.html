@@ -75,6 +75,13 @@
     <!-- JS (bundle) -->
     <script src="dist/app.min.js" defer></script>
 
+    <!-- Analítica: Umami Cloud, sin cookies (ver docs/DEPLOY.md).
+         Reemplazar data-website-id por el ID del sitio en Umami.
+         data-domains hace que no se cuenten las visitas desde localhost. -->
+    <script defer src="https://cloud.umami.is/script.js"
+        data-website-id="PEGAR-ID-DE-UMAMI"
+        data-domains="francodigitalstudio.com,www.francodigitalstudio.com"></script>
+
     <!-- Sin JS: mostrar el contenido que normalmente se anima al hacer scroll -->
     <noscript>
         <style>
@@ -233,7 +240,7 @@
 
                             <div class="hero-buttons">
 
-                                <a href="https://wa.me/595994671223?text=Hola%2C%20quiero%20iniciar%20un%20proyecto%20con%20FRANCO"
+                                <a data-wa="hero" href="https://wa.me/595994671223?text=Hola%2C%20quiero%20iniciar%20un%20proyecto%20con%20FRANCO"
                                     class="btn-whatsapp"
                                     target="_blank"
                                     rel="noopener">
@@ -489,7 +496,7 @@
                                                 <small>Orientativo: se ajusta según el alcance</small>
                                             </span>
                                         </p>
-                                        <a class="btn-primary service-cta" href="https://wa.me/595994671223?text=Hola%2C%20quiero%20consultar%20por%20una%20landing%20page" target="_blank" rel="noopener">
+                                        <a data-wa="servicio-landing" class="btn-primary service-cta" href="https://wa.me/595994671223?text=Hola%2C%20quiero%20consultar%20por%20una%20landing%20page" target="_blank" rel="noopener">
                                             <i class="ic" aria-hidden="true"><svg><use href="#i-whatsapp"></use></svg></i>
                                             Consultar por este servicio
                                         </a>
@@ -570,7 +577,7 @@
                                                 <small>Orientativo: se ajusta según el alcance</small>
                                             </span>
                                         </p>
-                                        <a class="btn-primary service-cta" href="https://wa.me/595994671223?text=Hola%2C%20quiero%20consultar%20por%20un%20sitio%20corporativo" target="_blank" rel="noopener">
+                                        <a data-wa="servicio-corporativo" class="btn-primary service-cta" href="https://wa.me/595994671223?text=Hola%2C%20quiero%20consultar%20por%20un%20sitio%20corporativo" target="_blank" rel="noopener">
                                             <i class="ic" aria-hidden="true"><svg><use href="#i-whatsapp"></use></svg></i>
                                             Consultar por este servicio
                                         </a>
@@ -651,7 +658,7 @@
                                                 <small>Orientativo: se ajusta según el alcance</small>
                                             </span>
                                         </p>
-                                        <a class="btn-primary service-cta" href="https://wa.me/595994671223?text=Hola%2C%20quiero%20consultar%20por%20un%20sistema%20a%20medida" target="_blank" rel="noopener">
+                                        <a data-wa="servicio-sistema" class="btn-primary service-cta" href="https://wa.me/595994671223?text=Hola%2C%20quiero%20consultar%20por%20un%20sistema%20a%20medida" target="_blank" rel="noopener">
                                             <i class="ic" aria-hidden="true"><svg><use href="#i-whatsapp"></use></svg></i>
                                             Consultar por este servicio
                                         </a>
@@ -732,7 +739,7 @@
                                                 <small>Orientativo: se ajusta según el alcance</small>
                                             </span>
                                         </p>
-                                        <a class="btn-primary service-cta" href="https://wa.me/595994671223?text=Hola%2C%20quiero%20consultar%20por%20una%20integraci%C3%B3n" target="_blank" rel="noopener">
+                                        <a data-wa="servicio-integracion" class="btn-primary service-cta" href="https://wa.me/595994671223?text=Hola%2C%20quiero%20consultar%20por%20una%20integraci%C3%B3n" target="_blank" rel="noopener">
                                             <i class="ic" aria-hidden="true"><svg><use href="#i-whatsapp"></use></svg></i>
                                             Consultar por este servicio
                                         </a>
@@ -813,7 +820,7 @@
                                                 <small>Orientativo: se ajusta según el alcance</small>
                                             </span>
                                         </p>
-                                        <a class="btn-primary service-cta" href="https://wa.me/595994671223?text=Hola%2C%20quiero%20consultar%20por%20mejorar%20el%20SEO%20de%20mi%20sitio" target="_blank" rel="noopener">
+                                        <a data-wa="servicio-seo" class="btn-primary service-cta" href="https://wa.me/595994671223?text=Hola%2C%20quiero%20consultar%20por%20mejorar%20el%20SEO%20de%20mi%20sitio" target="_blank" rel="noopener">
                                             <i class="ic" aria-hidden="true"><svg><use href="#i-whatsapp"></use></svg></i>
                                             Consultar por este servicio
                                         </a>
@@ -894,7 +901,7 @@
                                                 <small>Orientativo: se ajusta según el alcance</small>
                                             </span>
                                         </p>
-                                        <a class="btn-primary service-cta" href="https://wa.me/595994671223?text=Hola%2C%20quiero%20consultar%20por%20publicar%20mi%20sitio" target="_blank" rel="noopener">
+                                        <a data-wa="servicio-publicacion" class="btn-primary service-cta" href="https://wa.me/595994671223?text=Hola%2C%20quiero%20consultar%20por%20publicar%20mi%20sitio" target="_blank" rel="noopener">
                                             <i class="ic" aria-hidden="true"><svg><use href="#i-whatsapp"></use></svg></i>
                                             Consultar por este servicio
                                         </a>
@@ -1187,7 +1194,7 @@
                             El primer paso es contarnos tu idea. Sin compromiso.
                         </p>
 
-                        <a href="https://wa.me/595994671223?text=Hola%2C%20quiero%20empezar%20un%20proyecto%20con%20FRANCO"
+                        <a data-wa="proceso" href="https://wa.me/595994671223?text=Hola%2C%20quiero%20empezar%20un%20proyecto%20con%20FRANCO"
                             class="btn-whatsapp"
                             target="_blank"
                             rel="noopener">
@@ -1325,7 +1332,7 @@
                                         <li>JavaScript</li>
                                     </ul>
 
-                                    <a class="btn-primary project-action"
+                                    <a data-wa="proyecto-wicomm" class="btn-primary project-action"
                                         href="https://wa.me/595994671223?text=Hola%2C%20vi%20el%20sitio%20de%20Wicomm%20SA%20y%20quiero%20uno%20parecido%20para%20mi%20empresa"
                                         target="_blank" rel="noopener">
                                         <i class="ic" aria-hidden="true"><svg><use href="#i-whatsapp"></use></svg></i>
@@ -1387,7 +1394,7 @@
                                         <li>JavaScript</li>
                                     </ul>
 
-                                    <a class="btn-primary project-action"
+                                    <a data-wa="proyecto-nova" class="btn-primary project-action"
                                         href="https://wa.me/595994671223?text=Hola%2C%20vi%20el%20proyecto%20Nova%20Consulting%20y%20quiero%20una%20landing%20parecida"
                                         target="_blank" rel="noopener">
                                         <i class="ic" aria-hidden="true"><svg><use href="#i-whatsapp"></use></svg></i>
@@ -1449,7 +1456,7 @@
                                         <li>JavaScript</li>
                                     </ul>
 
-                                    <a class="btn-primary project-action"
+                                    <a data-wa="proyecto-elite-gym" class="btn-primary project-action"
                                         href="https://wa.me/595994671223?text=Hola%2C%20vi%20el%20proyecto%20Elite%20Gym%20y%20quiero%20una%20landing%20parecida"
                                         target="_blank" rel="noopener">
                                         <i class="ic" aria-hidden="true"><svg><use href="#i-whatsapp"></use></svg></i>
@@ -1510,7 +1517,7 @@
                                         <li>API propia</li>
                                     </ul>
 
-                                    <a class="btn-primary project-action"
+                                    <a data-wa="proyecto-restaurant" class="btn-primary project-action"
                                         href="https://wa.me/595994671223?text=Hola%2C%20vi%20el%20proyecto%20Restaurant%20Booking%20y%20quiero%20un%20sistema%20parecido"
                                         target="_blank" rel="noopener">
                                         <i class="ic" aria-hidden="true"><svg><use href="#i-whatsapp"></use></svg></i>
@@ -1702,7 +1709,7 @@
 
                             </dl>
 
-                            <a href="https://wa.me/595994671223?text=Hola%20Carlos%2C%20quiero%20contarte%20sobre%20mi%20proyecto"
+                            <a data-wa="nosotros" href="https://wa.me/595994671223?text=Hola%20Carlos%2C%20quiero%20contarte%20sobre%20mi%20proyecto"
                                 class="btn-primary about-cta"
                                 target="_blank"
                                 rel="noopener">
@@ -1886,7 +1893,7 @@
                                 <div>
                                     <dt><i class="ic" aria-hidden="true"><svg><use href="#i-whatsapp"></use></svg></i>WhatsApp</dt>
                                     <dd>
-                                        <a href="https://wa.me/595994671223?text=Hola%2C%20quiero%20iniciar%20un%20proyecto%20con%20FRANCO"
+                                        <a data-wa="contacto-telefono" href="https://wa.me/595994671223?text=Hola%2C%20quiero%20iniciar%20un%20proyecto%20con%20FRANCO"
                                             target="_blank"
                                             rel="noopener">+595 994 671 223</a>
                                     </dd>
@@ -1946,7 +1953,7 @@
                             Disponible para nuevos proyectos
                         </p>
 
-                        <a href="https://wa.me/595994671223?text=Hola%2C%20quiero%20iniciar%20un%20proyecto%20con%20FRANCO"
+                        <a data-wa="footer-boton" href="https://wa.me/595994671223?text=Hola%2C%20quiero%20iniciar%20un%20proyecto%20con%20FRANCO"
                             class="footer-cta"
                             target="_blank"
                             rel="noopener">
@@ -1990,7 +1997,7 @@
 
                         <ul>
                             <li>
-                                <a href="https://wa.me/595994671223?text=Hola%2C%20quiero%20iniciar%20un%20proyecto%20con%20FRANCO"
+                                <a data-wa="footer-telefono" href="https://wa.me/595994671223?text=Hola%2C%20quiero%20iniciar%20un%20proyecto%20con%20FRANCO"
                                     target="_blank" rel="noopener">+595 994 671 223</a>
                             </li>
                             <li>
@@ -2036,7 +2043,7 @@
         WHATSAPP FLOTANTE
     ========================= -->
 
-    <a
+    <a data-wa="boton-flotante"
         class="whatsapp-float"
         href="https://wa.me/595994671223?text=Hola%2C%20quiero%20iniciar%20un%20proyecto%20con%20FRANCO"
         target="_blank"

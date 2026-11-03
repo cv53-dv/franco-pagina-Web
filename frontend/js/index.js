@@ -1,4 +1,5 @@
 /* Punto de entrada del bundle. El orden importa. */
+import "./analytics.js";
 import "./navbar.js";
 import "./scroll.js";
 import "./counter.js";
