@@ -63,7 +63,7 @@ tocar cualquier archivo de `css/` o `js/` hay que correr `npm run build`**
 
 ## Estado del proyecto
 
-🟢 En desarrollo — v0.2
+🟢 En desarrollo — v0.3
 
 - Fase 0 ✅ Control de versiones e higiene
 - Fase 1 ✅ Marca y contenido

@@ -16,6 +16,13 @@
 
     }
 
+    /* El botón de la barra no se parte en dos líneas */
+    .navbar-content .btn-primary{
+
+        white-space:nowrap;
+
+    }
+
 }
 
 /*=========================================
@@ -23,6 +30,21 @@
 =========================================*/
 
 @media (max-width:900px){
+
+    /* Menú y botón más compactos hasta que aparece la hamburguesa (768px) */
+    .nav-menu{
+
+        gap:18px;
+
+    }
+
+    .navbar-content .btn-primary{
+
+        min-height:44px;
+
+        padding:10px 18px;
+
+    }
 
     .hero-grid{
 
@@ -54,6 +76,56 @@
     .reveal.fade-right.active{
 
         transform:none;
+
+    }
+
+}
+
+/* Entre 769 y 900px no entran los seis enlaces y el botón:
+   se oculta «Inicio» (el logo ya lleva al inicio). En el menú
+   hamburguesa (≤768px) vuelve a aparecer. */
+@media (min-width:769px) and (max-width:900px){
+
+    .nav-menu li:first-child{
+
+        display:none;
+
+    }
+
+    .nav-menu{
+
+        gap:16px;
+
+    }
+
+    .nav-menu a{
+
+        font-size:.9rem;
+
+    }
+
+    .logo{
+
+        gap:10px;
+
+    }
+
+    .logo picture,
+    .logo img{
+
+        flex-shrink:0;
+
+    }
+
+    .logo img{
+
+        width:40px;
+
+    }
+
+    .brand-name{
+
+        font-size:1.2rem;
 
     }
 

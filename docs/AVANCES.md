@@ -5,6 +5,31 @@ Lo más reciente va arriba.
 
 ---
 
+## 3 de noviembre de 2026
+
+### Hecho
+
+- **Beneficio repetido:** en Contacto, «Respuesta en 24 horas» pasó a ser
+  «Hablas con quien lo hace». La respuesta en 24 horas queda en Nosotros y en la
+  descripción de Contacto.
+- **Barra de navegación entre 769 y 900 px:** el botón «Iniciar proyecto» ya no
+  se parte ni se sale de la pantalla. En ese rango se oculta «Inicio» (el logo ya
+  lleva al inicio) y el menú, el logo y el botón son un poco más compactos.
+  En el menú hamburguesa «Inicio» sigue apareciendo.
+- **Limpieza:**
+  - Se quitó de `css/motion.css` el bloque de transiciones de tarjetas con
+    `.reveal`, porque hoy solo el hero usa `.reveal`.
+  - El botón verde del footer pasó de `.project-cta` (en `portfolio.css`) a
+    `.footer-cta` (en `footer.css`).
+- **`DESIGN_SYSTEM.md` al día:** la regla de color de los botones, el encabezado
+  compartido, la tarjeta y el movimiento por secciones.
+- **`README.md`:** estado v0.3, igual que `package.json`.
+- **Página 404** (`frontend/404.html`): con el logo, «Volver al inicio» y
+  WhatsApp, y `noindex`. Usa rutas absolutas para verse bien en cualquier URL.
+  Netlify, Cloudflare Pages y Vercel la sirven solas.
+
+---
+
 ## 30 de octubre de 2026
 
 Commits del día: `dd21b1e` y `f391c7c` (ambos subidos a `main`).

@@ -27,15 +27,49 @@ La inspiración visual está basada en:
 
 - **Un solo elemento llamativo:** las ventanas de navegador con proyectos reales del hero
   (`css/hero-proof.css`). El resto de la página se mantiene sobrio.
-- **El verde WhatsApp (#25D366) es exclusivo de la acción de contacto**
-  (`.btn-whatsapp` y el botón flotante). No usarlo como decoración.
+- **Regla de color de los botones:**
+  - **Azul (`.btn-primary`)** para las llamadas a la acción dentro de las secciones,
+    incluidas las que abren WhatsApp (servicio abierto, «Quiero algo así», Nosotros,
+    formulario de Contacto).
+  - **Verde WhatsApp (#25D366)** solo en los puntos de salida directa a WhatsApp:
+    el botón flotante, el hero, el cierre de Proceso y el footer (`.btn-whatsapp`,
+    `.footer-cta`). Nunca como decoración.
 - **Los números solo marcan secuencias reales** (las etapas de "Cómo trabajamos").
   Los servicios no van numerados.
-- **Cabeceras de sección a la izquierda**: título y descripción en dos columnas
-  (`.section-header`), sin etiquetas en mayúsculas encima.
-- **Títulos sin palabras resaltadas** en otro color.
-- **Movimiento:** una única animación de entrada en el hero; las demás secciones aparecen sin animación.
 - **Texto en sentence case** ("Iniciar proyecto", no "Iniciar Proyecto") y en segunda persona con "tú".
+
+### Encabezado de sección compartido
+
+Servicios, Proceso, Portafolio, Nosotros y Contacto usan el mismo encabezado en dos
+columnas (`css/sections.css`):
+
+- **Izquierda:** etiqueta pequeña en mayúsculas (`.section-eyebrow`), el título con
+  **una sola palabra** en degradado azul (`.title-accent`) y una descripción opcional.
+- **Derecha:** tres beneficios con ícono (`.header-benefits` / `.header-benefit` /
+  `.icon-tile`), separados por divisores. No repetir el mismo beneficio en dos secciones.
+
+| Clase | Qué es |
+|---|---|
+| `.split-header` | Encabezado en dos columnas |
+| `.section-eyebrow` | Etiqueta pequeña sobre el título |
+| `.title-accent` | Palabra del título en degradado azul |
+| `.header-benefits` / `.header-benefit` | Lista de tres beneficios |
+| `.icon-tile` | Cuadro con ícono |
+| `.detail-label` | Etiqueta de columna en mayúsculas |
+| `.estimate` | Tiempo estimado |
+
+### Tarjeta de contenido
+
+El contenido principal de cada sección va en una tarjeta con borde azul suave, fondo en
+degradado y columnas separadas por divisores (el mismo estilo que el servicio abierto).
+
+### Movimiento
+
+- El hero tiene su animación de entrada propia.
+- Las demás secciones aparecen en cascada al hacer scroll o al navegar desde el menú
+  (`js/enter.js`, `css/enter.css`). Los contadores de Nosotros suben al hacerse visibles
+  (`js/counter.js`).
+- Con `prefers-reduced-motion` todo aparece sin animar.
 
 ---
 
@@ -57,7 +91,7 @@ Accent
 
 #60A5FA
 
-Acción de contacto (solo WhatsApp)
+Verde WhatsApp (ver regla de color de los botones)
 
 #25D366
 

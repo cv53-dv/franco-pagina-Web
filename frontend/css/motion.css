@@ -16,28 +16,6 @@
 
 }
 
-/* Tarjetas que también se animan en hover: conservar sus transiciones
-   de sombra/borde además del fundido de entrada. */
-.reveal.service-card,
-.reveal.project-card,
-.reveal.process-step,
-.reveal.contact-content,
-.reveal.contact-card,
-.reveal.about-card,
-.reveal.about-content{
-
-    transition:
-
-        opacity .55s ease,
-
-        transform .55s var(--ease-out),
-
-        box-shadow var(--dur-slow) var(--ease-out),
-
-        border-color var(--dur-slow) var(--ease-out);
-
-}
-
 /*=========================================
             FADE UP
 =========================================*/
