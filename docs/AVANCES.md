@@ -21,7 +21,7 @@ armándose con `npm run build`.
 - **Testimonios:** la sección está en el HTML pero oculta (`hidden`) hasta
   tener frases reales.
 - **Datos de contacto:** WhatsApp +595 992 085 275 y Facebook
-  `facebook.com/francodigitastudio` en todo el sitio, la 404 y los datos
+  `facebook.com/francodigitalstudio` (el usuario de la página se corrigió: antes le faltaba la «l») en todo el sitio, la 404 y los datos
   estructurados (`sameAs` con Instagram, TikTok y Facebook).
 - **Formulario:** cada dato va en su propia línea del mensaje de WhatsApp.
 - **Imágenes:** las 23 que el mockup llevaba dentro del HTML ahora son archivos
@@ -53,7 +53,6 @@ armándose con `npm run build`.
 
 ### Pendiente
 
-- Confirmar el nombre de la página de Facebook (`francodigitastudio`, sin «l»).
 - Testimonios reales para mostrar la sección.
 - Dominio, correo y publicación (sin cambios).
 

@@ -58,7 +58,7 @@ tocar cualquier archivo de `css/` o `js/` hay que correr `npm run build`**
 
 - Email: soporte@francodigitalstudio.com
 - WhatsApp: +595 992 085 275
-- Instagram: @franco_digitalstudios · TikTok: @franco_digitalstudio · Facebook: /francodigitastudio
+- Instagram: @franco_digitalstudios · TikTok: @franco_digitalstudio · Facebook: /francodigitalstudio
 
 ---
 
