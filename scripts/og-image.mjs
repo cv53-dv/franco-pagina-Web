@@ -28,11 +28,11 @@ const tagline = Buffer.from(`
 <svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="120">
     <text x="50%" y="48" text-anchor="middle"
         font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="600" fill="#FFFFFF">
-        Desarrollo web profesional
+        Páginas web, tiendas online y sistemas
     </text>
     <text x="50%" y="98" text-anchor="middle"
         font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#A1A1AA">
-        Landing pages · Sitios corporativos · SEO · Paraguay
+        Para negocios de Paraguay · Desde Gs. 350.000
     </text>
 </svg>`);
 

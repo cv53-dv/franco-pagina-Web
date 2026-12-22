@@ -1,0 +1,114 @@
+/* ==========================================
+   LOGO Y PIE DE PÁGINA
+   (venido del mockup definitivo)
+========================================== */
+
+/* ===== Logo: F + FRANCO ===== */
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand-mark,.brand-word{position:relative;display:inline-block;line-height:0}
+.brand-mark img{height:34px;width:auto;filter:drop-shadow(0 0 6px rgba(37,99,255,.45))}
+.brand-txt{display:flex;flex-direction:column;gap:5px}
+.brand-word img{height:15px;width:auto}
+.brand-tag{font-size:11.5px;color:#A1A1AA;letter-spacing:.2em;line-height:1;padding-left:1px}
+.glint{position:absolute;inset:0;pointer-events:none;opacity:0;
+ background:linear-gradient(105deg,transparent 38%,rgba(191,219,254,.95) 50%,transparent 62%);background-size:300% 100%;background-position:100% 0;
+ -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+@keyframes fxGlint{0%{opacity:1;background-position:100% 0}100%{opacity:1;background-position:0 0}}
+@keyframes fxMarkIn{0%{opacity:0;transform:scale(.7) rotate(-8deg);filter:blur(6px)}60%{opacity:1;filter:blur(0) drop-shadow(0 0 14px rgba(96,165,250,.9))}100%{opacity:1;transform:none;filter:drop-shadow(0 0 6px rgba(37,99,255,.45))}}
+@keyframes fxWordIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fxTagIn{from{opacity:0;letter-spacing:.5em}to{opacity:1;letter-spacing:.2em}}
+html.fx:not(.fx-off) .brand.is-intro .brand-mark img{animation:fxMarkIn 800ms cubic-bezier(.22,1,.36,1) both}
+html.fx:not(.fx-off) .brand.is-intro .brand-word img{animation:fxWordIn 800ms cubic-bezier(.65,0,.35,1) 300ms both}
+html.fx:not(.fx-off) .brand.is-intro .brand-tag{animation:fxTagIn 700ms cubic-bezier(.22,1,.36,1) 700ms both}
+html.fx:not(.fx-off) .brand.is-shine .glint{animation:fxGlint 1000ms cubic-bezier(.4,0,.2,1) both}
+html.fx:not(.fx-off) .brand.is-shine .brand-word .glint{animation-delay:120ms}
+
+/* Logo completo en el pie de página */
+.foot-logo{position:relative;display:inline-block;line-height:0;flex:0 0 auto}
+.foot-logo img{width:240px;height:auto}
+.foot-logo .dot{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#BFDBFE;box-shadow:0 0 8px 2px rgba(59,130,246,.9);opacity:0}
+.foot-logo .dot.l{left:24.69%;top:84.54%}.foot-logo .dot.r{left:75.53%;top:84.64%}
+@keyframes fxFootIn{from{clip-path:inset(0 50% 0 50%);opacity:.4}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes fxDotPulse{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.9;transform:scale(1.3)}}
+html.fx:not(.fx-off) .foot-logo img{clip-path:inset(0 50% 0 50%)}
+html.fx:not(.fx-off) .foot-logo.in img{animation:fxFootIn 1100ms cubic-bezier(.65,0,.35,1) both}
+html.fx:not(.fx-off) .foot-logo.in .dot{animation:fxDotPulse 3.2s ease-in-out 1.1s infinite}
+html.fx:not(.fx-off) .foot-logo.in .dot.r{animation-delay:1.5s}
+@media (prefers-reduced-motion:reduce){.brand *,.foot-logo *{animation:none!important;clip-path:none!important}}
+
+.brand-txt{gap:3px}
+.brand-name{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.18em;font-size:20px;line-height:1.1;transition:color .3s ease,text-shadow .3s ease}
+.brand .brand-tag{font-size:12px;letter-spacing:.06em;line-height:1.1}
+@media (hover:hover){.brand:hover .brand-name{color:#DBEAFE;text-shadow:0 0 14px rgba(96,165,250,.45)}}
+html.fx-off .brand-name{transition:none}
+
+/* ===== F en vector: trazos iluminados (hover) y efecto agua (clic) ===== */
+.brand-mark{position:relative;display:inline-block;line-height:0}
+.fmark{height:34px;width:auto;display:block;overflow:visible;filter:drop-shadow(0 0 5px rgba(37,99,255,.45));transition:filter .4s ease}
+.fmark .f-fill{fill:#fff;transition:fill-opacity .4s ease}
+.fmark .f-trace path{fill:none;stroke:#BFDBFE;stroke-width:26;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:0 100;opacity:0}
+.fmark .f-trace .in{stroke:#60A5FA;stroke-width:20}
+@keyframes fxTrace1{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@media (hover:hover){
+ .brand:hover .fmark{filter:drop-shadow(0 0 4px rgba(96,165,250,.9)) drop-shadow(0 0 12px rgba(37,99,255,.7))}
+ .brand:hover .fmark .f-fill{fill-opacity:.35}
+ .brand:hover .fmark .f-trace path{opacity:1;stroke-dasharray:22 78;animation:fxTrace1 1.6s linear infinite}
+ .brand:hover .fmark .f-trace .in{stroke-dasharray:14 86;animation-duration:1.6s;animation-direction:reverse}
+}
+/* línea de luz bajo FRANCO */
+.brand-name{position:relative}
+.brand-name::after{content:"";position:absolute;left:0;right:.18em;bottom:-1px;height:1.5px;border-radius:2px;
+ background:linear-gradient(90deg,rgba(37,99,255,0),#60A5FA 60%,#E0F2FE);box-shadow:0 0 8px rgba(96,165,250,.8);transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){.brand:hover .brand-name::after{transform:scaleX(1)}}
+.brand:hover .brand-name{text-shadow:none!important}
+
+/* Clic: la F redibuja sus trazos en celeste, un poco de agua y un rebote mínimo */
+.fmark .f-aqua{opacity:0}
+.fmark .f-wave{transform:translate(-557px,800px)}
+.brand.is-aqua .fmark .f-aqua{animation:fxAquaOp 950ms ease forwards}
+.brand.is-aqua .fmark .f-wave{animation:fxAquaRise 950ms cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes fxAquaOp{0%{opacity:.85}55%{opacity:.85}100%{opacity:0}}
+@keyframes fxAquaRise{0%{transform:translate(-557px,800px)}60%{transform:translate(-200px,500px)}100%{transform:translate(0,520px)}}
+.brand.is-aqua .fmark .f-fill{animation:fxFillDim 950ms ease}
+@keyframes fxFillDim{0%{fill-opacity:1}20%{fill-opacity:.3}70%{fill-opacity:.3}100%{fill-opacity:1}}
+.brand.is-aqua .fmark .f-trace path{opacity:1;stroke:#A5F3FC;stroke-dasharray:100 100;animation:fxRedraw 650ms cubic-bezier(.22,1,.36,1) both}
+.brand.is-aqua .fmark .f-trace .in{stroke:#22D3EE}
+@keyframes fxRedraw{0%{stroke-dashoffset:100;opacity:1}80%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.brand.is-aqua .fmark{animation:fxAquaGlow 950ms ease}
+@keyframes fxAquaGlow{0%,100%{filter:drop-shadow(0 0 5px rgba(37,99,255,.45))}35%{filter:drop-shadow(0 0 6px rgba(34,211,238,.75))}}
+.brand.is-aqua .brand-mark{animation:fxMicroBounce 600ms linear}
+@keyframes fxMicroBounce{0%{transform:none}12%{transform:translateY(-3px)}30%{transform:translateY(1.2px)}48%{transform:translateY(-.5px)}66%{transform:translateY(.2px)}100%{transform:none}}
+.aqua-ring{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;
+ border:1px solid rgba(103,232,249,.5);animation:fxAquaRing 750ms cubic-bezier(.22,1,.36,1) forwards}
+@keyframes fxAquaRing{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.1);opacity:0}}
+
+html.fx-off .fmark,html.fx-off .fmark *,html.fx-off .brand-name,html.fx-off .brand-name::after{animation:none!important;transition:none!important}
+html.fx-off .aqua-ring{display:none}
+html.fx-off .brand:hover .fmark .f-trace path{opacity:0}
+@media (prefers-reduced-motion:reduce){.fmark *,.fmark,.brand-name{animation:none!important}.aqua-ring{display:none}.brand:hover .fmark .f-trace path{opacity:0}}
+
+/* Pie de página */
+.foot-logo{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.foot-logo .glint{inset:0}
+.foot-logo .dot{transition:opacity .3s ease,transform .3s ease,box-shadow .3s ease}
+@media (hover:hover){
+ .foot-logo:hover{transform:translateY(-2px)}
+ html .foot-logo.in:hover .dot{animation:none;opacity:1;transform:scale(1.5);box-shadow:0 0 12px 4px rgba(59,130,246,.95)}
+}
+.foot-logo.is-shine .glint{animation:fxGlint 1100ms cubic-bezier(.4,0,.2,1) both}
+.foot-ring{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;pointer-events:none;
+ border:1.5px solid rgba(147,197,253,.9);box-shadow:0 0 10px rgba(59,130,246,.8);animation:fxFootRing 750ms cubic-bezier(.22,1,.36,1) forwards}
+.foot-ring.l{left:24.69%;top:84.54%}.foot-ring.r{left:75.53%;top:84.64%}
+@keyframes fxFootRing{from{transform:scale(1);opacity:1}to{transform:scale(7);opacity:0}}
+
+html.fx-off .brand-ring,html.fx-off .foot-ring{display:none}
+html.fx-off .brand *,html.fx-off .foot-logo,html.fx-off .foot-logo *{animation:none!important;transition:none!important}
+html.fx-off .foot-logo img{clip-path:none!important}
+@media (prefers-reduced-motion:reduce){.brand-ring,.foot-ring{display:none}.brand *,.foot-logo{animation:none!important;transition:none!important}}
+
+.region-note{font-size:14px;color:#A1A1AA;margin-top:2px}
+.region-change{position:relative;display:inline-block;color:#93C5FD;font-weight:600;text-decoration:underline;text-decoration-color:rgba(147,197,253,.4);text-underline-offset:3px;cursor:pointer;transition:color .2s ease,text-decoration-color .2s ease}
+.region-change:hover{color:#BFDBFE;text-decoration-color:#BFDBFE}
+.region-change select{position:absolute;inset:-6px -8px;width:calc(100% + 16px);height:calc(100% + 12px);opacity:0;cursor:pointer;font-size:16px}
+.region-change:focus-within{outline:2px solid #93C5FD;outline-offset:3px;border-radius:4px}
+

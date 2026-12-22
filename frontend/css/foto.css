@@ -1,0 +1,64 @@
+/* ==========================================
+   FOTO 3D
+   (venido del mockup definitivo)
+========================================== */
+
+/* ===== Foto 3D con luz que sigue al puntero ===== */
+.portrait{flex:0 1 360px;margin:0;perspective:1100px;--px:.5;--py:.35;--k:0;align-self:center}
+.pt-card{position:relative;aspect-ratio:4/5;transform-style:preserve-3d;will-change:transform;
+ transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.pt-panel{position:absolute;inset:0;border-radius:22px;overflow:hidden;border:1px solid #1E293B;
+ background:radial-gradient(120% 80% at 50% 100%,#0F1B3D 0%,#0B1120 55%,#070B18 100%);
+ box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.pt-grid{position:absolute;inset:0;background-image:radial-gradient(rgba(148,163,184,.28) 1px,transparent 1.3px);background-size:22px 22px;
+ -webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%);opacity:.55}
+.pt-glow{position:absolute;left:50%;top:30%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+ background:radial-gradient(closest-side,rgba(37,99,255,.45),rgba(37,99,255,0));opacity:.55}
+.pt-pwrap,.pt-sheen{position:absolute;left:50%;bottom:0;height:113%;aspect-ratio:521/1000;transform:translateX(-50%) translateZ(48px) translate(calc((var(--px) - .5) * -10px),calc((var(--py) - .5) * -6px));pointer-events:none}
+.pt-person{display:block;width:100%;height:100%;
+ -webkit-mask-image:linear-gradient(0deg,transparent 0,#000 7%);mask-image:linear-gradient(0deg,transparent 0,#000 7%)}
+.pt-pwrap{backface-visibility:hidden;filter:drop-shadow(calc((var(--px) - .5) * 6px) calc((var(--py) - .5) * 5px) 2px rgba(147,197,253,calc(.38 * var(--k)))) * 12px) 18px rgba(0,0,0,calc(.35 + .2 * var(--k)))) drop-shadow(0 0 1px rgba(147,197,253,.25))}
+.pt-sheen{-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+ transform:translateX(-50%) translateZ(49px) translate(calc((var(--px) - .5) * -10px),calc((var(--py) - .5) * -6px));mix-blend-mode:soft-light;opacity:calc(.9 * var(--k));
+ background:radial-gradient(240px circle at calc(var(--sx,.5) * 100%) calc(var(--sy,.35) * 100%),rgba(219,234,254,.55),rgba(147,197,253,0) 65%)}
+.pt-chip{position:absolute;left:16px;bottom:16px;transform:translateZ(90px);display:flex;align-items:center;gap:10px;
+ padding:10px 14px;border-radius:14px;background:rgba(5,8,22,.72);border:1px solid #1E293B;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+ box-shadow:0 12px 30px -12px rgba(0,0,0,.9)}
+.pt-chip i{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+.pt-chip b{display:block;font-size:14px;font-weight:600;line-height:1.2}
+.pt-chip small{display:block;font-size:12px;color:#A1A1AA;line-height:1.2}
+@media (max-width:640px){.portrait{flex-basis:100%;max-width:320px;margin:24px auto 0}}
+html.fx-off .pt-card{transform:none!important}
+@media (prefers-reduced-motion:reduce){.pt-card{transform:none!important}}
+
+/* Tarjeta: se aclara del lado del puntero y se apaga hacia el otro */
+.pt-light{position:absolute;inset:0;pointer-events:none;opacity:var(--k);mix-blend-mode:screen;
+ background:radial-gradient(120% 105% at calc(var(--px) * 100%) calc(var(--py) * 100%),rgba(96,165,250,.42) 0%,rgba(37,99,255,.16) 38%,rgba(37,99,255,0) 72%)}
+.pt-edge{position:absolute;inset:0;border-radius:22px;pointer-events:none;padding:1px;opacity:calc(.8 * var(--k));
+ background:radial-gradient(70% 70% at calc(var(--px) * 100%) calc(var(--py) * 100%),rgba(147,197,253,.85),rgba(147,197,253,0) 70%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+/* Sombra de la persona proyectada sobre la tarjeta, del lado opuesto a la luz */
+.pt-shadow{position:absolute;left:50%;bottom:0;height:113%;aspect-ratio:729/1400;pointer-events:none;
+ transform:translateX(-50%) translate(calc((.5 - var(--px)) * 46px),calc(6px + (.5 - var(--py)) * 26px)) scale(1.02);
+ filter:blur(calc(5px + 5px * var(--k)));opacity:calc(.28 + .37 * var(--k))}
+.pt-shadow i{position:absolute;inset:0;background:#01030B;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+
+/* Clic en la foto: la tarjeta se hunde y rebota, la figura avanza, cruza una luz de estudio */
+.portrait{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pt-sweep{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;
+ background:linear-gradient(115deg,rgba(191,219,254,0) 38%,rgba(191,219,254,.28) 50%,rgba(191,219,254,0) 62%);background-size:260% 100%;background-position:120% 0}
+.pt-card.is-pop{animation:ptPop 760ms cubic-bezier(.22,1,.36,1)}
+@keyframes ptPop{0%{scale:1}16%{scale:.975}52%{scale:1.012}100%{scale:1}}
+.pt-card.is-pop .pt-pwrap,.pt-card.is-pop .pt-sheen{animation:ptLift 760ms cubic-bezier(.22,1,.36,1)}
+@keyframes ptLift{0%{translate:0 0 0}30%{translate:0 -3px 26px}100%{translate:0 0 0}}
+.pt-card.is-pop .pt-sheen{animation:ptLift 760ms cubic-bezier(.22,1,.36,1),ptFlash 900ms ease}
+@keyframes ptFlash{0%{opacity:var(--k)}25%{opacity:1}100%{opacity:var(--k)}}
+.pt-card.is-pop .pt-sweep{animation:ptSweep 900ms cubic-bezier(.4,0,.2,1)}
+@keyframes ptSweep{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-20% 0}}
+.pt-card.is-pop .pt-chip{animation:ptChip 760ms cubic-bezier(.22,1,.36,1)}
+@keyframes ptChip{0%{translate:0 0 0}35%{translate:0 -4px 18px}100%{translate:0 0 0}}
+.pt-card.is-pop .pt-chip i{animation:ptDot 900ms ease}
+@keyframes ptDot{0%{box-shadow:0 0 0 3px rgba(34,197,94,.18)}40%{box-shadow:0 0 0 8px rgba(34,197,94,0),0 0 12px rgba(34,197,94,.9)}100%{box-shadow:0 0 0 3px rgba(34,197,94,.18)}}
+html.fx-off .pt-card.is-pop,html.fx-off .pt-card.is-pop *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.pt-card.is-pop,.pt-card.is-pop *{animation:none!important}}
+

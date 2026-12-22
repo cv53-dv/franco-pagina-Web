@@ -1,0 +1,59 @@
+/* ==========================================
+   COMPARACIÓN Y PREGUNTAS
+   (venido del mockup definitivo)
+========================================== */
+
+/* ===== 05 · Comparación interactiva ===== */
+.cmp{position:relative;isolation:isolate}
+.cmp table{position:relative;z-index:1}
+html .cmp.ready tbody tr{transition:opacity .35s ease!important;transition-delay:0s!important}
+html .cmp.is-hover tbody tr:not(.on){opacity:.5!important}
+.cmp tbody th{position:relative;transition:color .3s ease}
+.cmp tbody tr.on th{color:#BFDBFE}
+.cmp-row,.cmp-cell{position:absolute;left:0;top:0;pointer-events:none;opacity:0;z-index:0;
+ transition:transform .45s cubic-bezier(.22,1,.36,1),height .45s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+.cmp-row{width:100%;background:linear-gradient(90deg,rgba(37,99,255,.10),rgba(37,99,255,.03) 60%,rgba(37,99,255,.06));
+ box-shadow:inset 2px 0 0 #60A5FA}
+.cmp-cell{z-index:2;border-radius:10px;border:1px solid rgba(147,197,253,.55);
+ background:radial-gradient(120% 140% at 0% 50%,rgba(96,165,250,.16),rgba(37,99,255,.04));box-shadow:0 0 22px rgba(37,99,255,.35),inset 0 0 12px rgba(96,165,250,.12)}
+.cmp.is-hover .cmp-row,.cmp.is-hover .cmp-cell{opacity:1}
+.cmp-ok{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:9px;vertical-align:-3px;border-radius:50%;
+ background:rgba(37,99,255,.22);color:#93C5FD;font-size:11px;font-weight:700;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .3s,color .3s,box-shadow .3s}
+.cmp tbody tr.on .cmp-ok{transform:scale(1.15);background:#2563FF;color:#fff;box-shadow:0 0 12px rgba(37,99,255,.8)}
+.cmp tbody tr.tap .cmp-ok{animation:cmpTap 600ms cubic-bezier(.22,1,.36,1)}
+@keyframes cmpTap{0%{transform:scale(1.15)}35%{transform:scale(1.55);box-shadow:0 0 0 6px rgba(37,99,255,.25),0 0 16px rgba(37,99,255,.9)}100%{transform:scale(1.15)}}
+.cmp-scan{position:absolute;top:0;pointer-events:none;z-index:2;opacity:0;
+ background:linear-gradient(180deg,rgba(147,197,253,0),rgba(147,197,253,.22) 50%,rgba(147,197,253,0));height:120px}
+.cmp.scan .cmp-scan{animation:cmpScan 1600ms cubic-bezier(.45,0,.2,1) 500ms both}
+@keyframes cmpScan{0%{opacity:1;transform:translateY(-120px)}100%{opacity:1;transform:translateY(var(--h))}}
+.cmp thead th:last-child{position:relative}
+.cmp thead th:last-child::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#2563FF,#93C5FD,#2563FF);
+ background-size:200% 100%;animation:cmpTop 4s linear infinite}
+@keyframes cmpTop{to{background-position:-200% 0}}
+html.fx-off .cmp *,html.fx-off .cmp-row,html.fx-off .cmp-cell{transition:none!important;animation:none!important}
+html.fx-off .cmp.is-hover tbody tr:not(.on){opacity:1!important}
+@media (prefers-reduced-motion:reduce){.cmp *,.cmp-row,.cmp-cell{transition:none!important;animation:none!important}}
+
+/* ===== 05 más ágil ===== */
+.cmp-row,.cmp-cell{transition:transform .26s cubic-bezier(.2,.8,.2,1),height .26s cubic-bezier(.2,.8,.2,1),width .26s cubic-bezier(.2,.8,.2,1),opacity .18s ease!important}
+html .cmp.ready tbody tr{transition:opacity .18s ease!important}
+.cmp tbody th{transition:color .18s ease}
+.cmp-ok{transition:transform .22s cubic-bezier(.34,1.56,.64,1),background-color .18s,color .18s,box-shadow .18s!important}
+
+/* ===== 10 · Preguntas interactivas ===== */
+.faqx{position:relative;isolation:isolate}
+.faqx > div{position:relative;z-index:1;padding-left:18px!important;padding-right:44px!important}
+html .faqx.ready > div{transition:opacity .18s ease!important}
+html .faqx.is-hover > div:not(.on){opacity:.5!important}
+.faqx > div dt{transition:color .18s ease}
+.faqx > div.on dt{color:#BFDBFE}
+.faq-hl{display:block;position:absolute;left:0;top:0;width:100%;pointer-events:none;opacity:0;z-index:0;border-radius:12px;
+ background:linear-gradient(90deg,rgba(37,99,255,.12),rgba(37,99,255,.03) 70%);box-shadow:inset 2px 0 0 #60A5FA,0 0 0 1px rgba(96,165,250,.18);
+ transition:transform .26s cubic-bezier(.2,.8,.2,1),height .26s cubic-bezier(.2,.8,.2,1),opacity .18s ease}
+.faqx.is-hover .faq-hl{opacity:1}
+.faq-num{position:absolute;right:14px;top:22px;font:600 12px 'Space Grotesk',sans-serif;color:#334155;transition:color .18s ease}
+.faqx > div.on .faq-num{color:#60A5FA}
+html.fx-off .faqx *,html.fx-off .faq-hl{transition:none!important}
+html.fx-off .faqx.is-hover > div:not(.on){opacity:1!important}
+@media (prefers-reduced-motion:reduce){.faqx *,.faq-hl{transition:none!important}}
+

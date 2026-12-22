@@ -1,0 +1,39 @@
+/* ==========================================
+   PRECIOS Y CALCULADORA
+   (venido del mockup definitivo)
+========================================== */
+
+.hero-copy>*:nth-child(6){animation-delay:400ms}
+.price{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.price-badge{position:relative;overflow:hidden;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#052E16;background:#FBBF24;border-radius:999px;padding:5px 12px;margin-bottom:6px}
+.price-badge::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(-120%)}
+.price.is-live .price-badge::after{animation:shine 1.4s 1.3s ease}
+@keyframes shine{to{transform:translateX(120%)}}
+.price-old{position:relative;text-decoration:none;color:#A1A1AA;font-size:17px}
+.price-old::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;height:2px;background:#F87171;border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1) .15s}
+.price.is-live .price-old::after{transform:scaleX(1)}
+.price-now{font-family:'Space Grotesk',sans-serif;font-size:44px;font-weight:700;line-height:1.05;color:#fff;border-radius:10px}
+.price.is-live .price-now{animation:glow 1.6s 1.2s ease}
+@keyframes glow{0%{text-shadow:none}40%{text-shadow:0 0 24px rgba(96,165,250,.9)}100%{text-shadow:none}}
+.price-note{font-size:13px;color:#A1A1AA}
+.price-day{font-size:14px;color:#86EFAC;margin-top:4px}
+.price-inline{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 14px;background:#0B1120;border:1px solid #1E293B;border-radius:16px;padding:14px 18px;align-self:flex-start}
+.price-inline .price-badge{margin:0}
+.price-inline .price-row{display:flex;align-items:baseline;gap:12px}
+.price-inline .price-now{font-size:34px}
+.roi{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center;border:1px solid #1E3A8A;background:linear-gradient(135deg,#0F1B3D,#0B1120);border-radius:22px;padding:32px}
+.roi-copy{flex:1 1 380px;display:flex;flex-direction:column;gap:12px}
+.roi-calc{flex:1 1 380px;display:flex;flex-direction:column;gap:12px}
+.roi-calc output{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:#fff}
+.roi-calc input[type=range]{width:100%;accent-color:#2563FF;height:44px;cursor:pointer}
+.roi-res{font-size:17px;line-height:1.5;color:#D4D4D8;margin:0}
+.roi-res b{font-family:'Space Grotesk',sans-serif;font-size:26px;color:#86EFAC}
+@media (prefers-reduced-motion:reduce){.price-old::after{transition:none}.price.is-live .price-badge::after,.price.is-live .price-now{animation:none}}
+
+.addon{display:flex;flex-direction:column;gap:4px;border:1px dashed #334155;border-radius:12px;padding:12px 14px;font-size:14px;color:#C4C4CC;line-height:1.45}
+.addon-title{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#93C5FD}
+.addon strong{color:#fff}
+.addon-pack{color:#86EFAC}
+
+.price-plan .price-now{font-size:34px}
+.price-plan .price-old{font-size:15px}

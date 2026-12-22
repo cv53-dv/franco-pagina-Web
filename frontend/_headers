@@ -15,5 +15,3 @@
 /dist/*
   Cache-Control: public, max-age=0, must-revalidate
 
-/favicon.svg
-  Cache-Control: public, max-age=604800

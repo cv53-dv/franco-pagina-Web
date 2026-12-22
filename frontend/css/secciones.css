@@ -1,0 +1,51 @@
+/* ==========================================
+   TÍTULOS DE SECCIÓN
+   (venido del mockup definitivo)
+========================================== */
+
+/* ===== Títulos de sección ===== */
+.sec-label{display:flex!important;align-items:center;gap:14px;font-size:14px;line-height:1;margin:0 0 2px;color:#A1A1AA;max-width:none}
+.sec-label.kicker::before{display:none}
+.sec-num{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;color:#60A5FA;font-variant-numeric:tabular-nums;
+ padding:5px 7px;border:1px solid #1E3A8A;border-radius:6px;background:rgba(37,99,255,.08);letter-spacing:.02em}
+.sec-name{font-weight:500;color:#C4C4CC;white-space:nowrap}
+.sec-rule{flex:1;height:1px;min-width:40px;background:linear-gradient(90deg,#334155,rgba(51,65,85,0));transform-origin:left}
+.h-title{font-family:'Space Grotesk',sans-serif!important;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+.h-title .h2-b{color:#8B9BB4}
+.mini-label{text-transform:none!important}
+@media (max-width:640px){.sec-name{white-space:normal}}
+
+/* Aparición: la línea se dibuja, el número se enciende y el título sube desde una máscara */
+html.fx:not(.fx-off) .rv .sec-rule{transform:scaleX(0)}
+html.fx:not(.fx-off) .rv.in .sec-rule{transform:scaleX(1);transition:transform 1100ms cubic-bezier(.22,1,.36,1) 250ms}
+html.fx:not(.fx-off) .rv .sec-num{box-shadow:0 0 0 rgba(37,99,255,0)}
+html.fx:not(.fx-off) .rv.in .sec-num{animation:fxNum 1200ms ease 200ms}
+@keyframes fxNum{0%{box-shadow:0 0 0 rgba(37,99,255,0)}35%{box-shadow:0 0 14px rgba(37,99,255,.55);border-color:#3B82F6;color:#BFDBFE}100%{box-shadow:0 0 0 rgba(37,99,255,0)}}
+html.fx:not(.fx-off) .rv .h-title{clip-path:inset(0 -6% 100% -2%);transform:translateY(.45em)}
+html.fx:not(.fx-off) .rv.in .h-title{clip-path:inset(-12% -6% -22% -2%);transform:none;
+ transition:clip-path 850ms cubic-bezier(.65,0,.35,1) 120ms,transform 850ms cubic-bezier(.22,1,.36,1) 120ms}
+html.fx:not(.fx-off) .rv .h-title .h2-b{opacity:0}
+html.fx:not(.fx-off) .rv.in .h-title .h2-b{opacity:1;transition:opacity 700ms ease 650ms}
+/* Al llegar desde el menú: el número parpadea suave */
+.sec-label.arrive .sec-num{animation:fxNum 1100ms ease}
+.sec-label.kicker.arrive{animation:none}
+@media (prefers-reduced-motion:reduce){.rv .h-title,.rv .sec-rule,.rv .h2-b{clip-path:none!important;transform:none!important;opacity:1!important;transition:none!important}}
+
+/* ===== Más presencia al hacer scroll ===== */
+html.fx:not(.fx-off) .rv{opacity:0;transform:translateY(38px) scale(.985);filter:blur(6px)}
+html.fx:not(.fx-off) .rv.in{opacity:1;transform:none;filter:none;
+ transition:opacity 800ms cubic-bezier(.22,1,.36,1),transform 900ms cubic-bezier(.22,1,.36,1),filter 800ms ease;transition-delay:calc(var(--i,0) * 110ms)}
+html.fx:not(.fx-off) tr.rv{transform:none;filter:none}
+html.fx:not(.fx-off) .fx-card.rv.in{transition:opacity 800ms cubic-bezier(.22,1,.36,1),transform 900ms cubic-bezier(.22,1,.36,1),filter 800ms ease,box-shadow 320ms ease,border-color 320ms ease;transition-delay:calc(var(--i,0) * 110ms)}
+html.fx:not(.fx-off) .fx-card.rv.in.settled{transition:transform 320ms cubic-bezier(.22,1,.36,1),box-shadow 320ms ease,border-color 320ms ease;transition-delay:0s}
+/* títulos: suben más y con más recorrido */
+html.fx:not(.fx-off) .rv .h-title{clip-path:inset(0 -6% 100% -2%);transform:translateY(.9em)}
+html.fx:not(.fx-off) .rv.in .h-title{transition:clip-path 1000ms cubic-bezier(.65,0,.35,1) 150ms,transform 1000ms cubic-bezier(.22,1,.36,1) 150ms}
+html.fx:not(.fx-off) .rv .h-title .h2-b{opacity:0;filter:blur(4px)}
+html.fx:not(.fx-off) .rv.in .h-title .h2-b{opacity:1;filter:none;transition:opacity 800ms ease 750ms,filter 800ms ease 750ms}
+html.fx:not(.fx-off) .rv.in .sec-rule{transition:transform 1400ms cubic-bezier(.22,1,.36,1) 300ms}
+@keyframes fxNum{0%{box-shadow:0 0 0 rgba(37,99,255,0)}35%{box-shadow:0 0 22px rgba(37,99,255,.85);border-color:#60A5FA;color:#fff;background:rgba(37,99,255,.3)}100%{box-shadow:0 0 0 rgba(37,99,255,0)}}
+html.fx:not(.fx-off) .rv .sec-num{transform:scale(.7);opacity:0}
+html.fx:not(.fx-off) .rv.in .sec-num{transform:none;opacity:1;transition:transform 600ms cubic-bezier(.34,1.56,.64,1) 100ms,opacity 300ms ease 100ms}
+@media (prefers-reduced-motion:reduce){html.fx .rv{filter:none!important;transform:none!important;opacity:1!important}}
+

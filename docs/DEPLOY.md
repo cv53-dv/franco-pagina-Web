@@ -75,18 +75,18 @@ Cada clic a WhatsApp manda el evento `whatsapp` con el dato `ubicacion`:
 
 | Ubicación | Botón |
 |---|---|
-| `hero` | Botón verde del hero |
-| `servicio-landing`, `servicio-corporativo`, `servicio-sistema`, `servicio-integracion`, `servicio-seo`, `servicio-publicacion` | «Consultar por este servicio» de cada servicio |
-| `proceso` | Botón al final de Proceso |
-| `proyecto-wicomm`, `proyecto-nova`, `proyecto-elite-gym`, `proyecto-restaurant` | «Quiero algo así» de cada proyecto |
-| `nosotros` | Botón de Nosotros |
+| `hero` | Botón verde del inicio |
+| `precios-videollamada` | «Agendar una videollamada» (clientes fuera de Paraguay) en Precios |
+| `presentacion` | «Quiero un sistema así» dentro de las presentaciones de sistemas |
+| `sobre-mi` | Botón de Sobre mí |
 | `contacto-formulario` | Envío del formulario (también manda `tipo`: el tipo de proyecto elegido) |
-| `contacto-telefono` | Número en «Otros canales» de Contacto |
-| `footer-boton`, `footer-telefono` | Botón y número del footer |
-| `boton-flotante` | Botón flotante |
+| `contacto-videollamada` | «Agendar videollamada» en Contacto |
+| `contacto-datos` | Número de WhatsApp en Contacto |
+| `footer` | Botón del pie de página |
 | `pagina-404` | Botón de la página 404 |
 
 En Umami: **Events → whatsapp → ubicacion** muestra cuántos clics tuvo cada botón.
 
-Para un enlace nuevo a WhatsApp, agregale `data-wa="<ubicación>"`. Sin ese
-atributo igual se cuenta, pero como `sin-etiqueta`.
+Para un enlace nuevo a WhatsApp, agregale `data-ubicacion="<ubicación>"`. Sin ese
+atributo igual se cuenta, pero como `sin-etiqueta`. No uses `data-wa` para esto:
+ese atributo elige el mensaje prellenado según la región (`js/idioma-region.js`).

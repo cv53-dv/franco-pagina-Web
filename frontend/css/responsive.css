@@ -1,288 +1,34 @@
 /* ==========================================
    RESPONSIVE
-   Desktop-first: 1100 → 900 → 768 → 560
+   (venido del mockup definitivo)
 ========================================== */
 
-/*=========================================
-            ≤ 1100px — laptop chica / tablet horizontal
-=========================================*/
-
-@media (max-width:1100px){
-
-
-    .nav-menu{
-
-        gap:24px;
-
-    }
-
-    /* El botón de la barra no se parte en dos líneas */
-    .navbar-content .btn-primary{
-
-        white-space:nowrap;
-
-    }
-
+/* ===== Ajustes responsive ===== */
+@media (max-width:640px){
+ section > div[style*="padding: 96px 24px"]{padding:64px 20px!important}
+ #inicio > div{padding:40px 20px 56px!important;gap:40px!important}
+ .h-title{font-size:clamp(30px,8.4vw,42px)!important}
+ h1{font-size:clamp(36px,10vw,64px)!important;line-height:1.05!important}
+ footer > div{flex-direction:column;align-items:flex-start!important}
+ footer .btn{width:100%}
+ .pt-chip{left:10px;bottom:10px;padding:8px 11px}
 }
-
-/*=========================================
-            ≤ 900px — tablet: todo a una columna
-=========================================*/
-
-@media (max-width:900px){
-
-    /* Menú y botón más compactos hasta que aparece la hamburguesa (768px) */
-    .nav-menu{
-
-        gap:18px;
-
-    }
-
-    .navbar-content .btn-primary{
-
-        min-height:44px;
-
-        padding:10px 18px;
-
-    }
-
-    .hero-grid{
-
-        grid-template-columns:1fr;
-
-    }
-
-    .hero-left{
-
-        max-width:none;
-
-    }
-
-    .hero-right{
-
-        justify-content:flex-start;
-
-    }
-
-    /* Al apilar, los desplazamientos laterales se ven raros: solo subir */
-    .reveal.fade-left,
-    .reveal.fade-right{
-
-        transform:translateY(24px);
-
-    }
-
-    .reveal.fade-left.active,
-    .reveal.fade-right.active{
-
-        transform:none;
-
-    }
-
+@media (max-width:899px){
+ #fx-bg .bg-grid,#fx-bg .bg-spot{display:none}
 }
-
-/* Entre 769 y 900px no entran los seis enlaces y el botón:
-   se oculta «Inicio» (el logo ya lleva al inicio). En el menú
-   hamburguesa (≤768px) vuelve a aparecer. */
-@media (min-width:769px) and (max-width:900px){
-
-    .nav-menu li:first-child{
-
-        display:none;
-
-    }
-
-    .nav-menu{
-
-        gap:16px;
-
-    }
-
-    .nav-menu a{
-
-        font-size:.9rem;
-
-    }
-
-    .logo{
-
-        gap:10px;
-
-    }
-
-    .logo picture,
-    .logo img{
-
-        flex-shrink:0;
-
-    }
-
-    .logo img{
-
-        width:40px;
-
-    }
-
-    .brand-name{
-
-        font-size:1.2rem;
-
-    }
-
-}
-
-/*=========================================
-            ≤ 768px — móvil: menú hamburguesa
-=========================================*/
-
-@media (max-width:768px){
-
-    .hero-proof{
-
-        max-width:none;
-
-    }
-
-
-    :root{
-
-        --nav-h:72px;
-
-        --nav-h-scrolled:64px;
-
-        --card-radius:22px;
-
-    }
-
-    .logo img{
-
-        width:42px;
-
-    }
-
-    .brand-name{
-
-        font-size:1.25rem;
-
-    }
-
-    .navbar-content .btn-primary{
-
-        display:none;
-
-    }
-
-    .menu-toggle{
-
-        display:flex;
-
-        justify-content:center;
-
-        align-items:center;
-
-    }
-
-    /* Panel desplegable bajo el navbar (top:100% sigue al navbar
-       aunque cambie de alto al hacer scroll) */
-    .nav-menu{
-
-        position:absolute;
-
-        top:100%;
-
-        left:0;
-
-        width:100%;
-
-        flex-direction:column;
-
-        align-items:stretch;
-
-        gap:0;
-
-        padding:8px clamp(20px,5vw,48px) 20px;
-
-        background:rgba(5,8,22,.97);
-
-        backdrop-filter:blur(20px);
-
-        -webkit-backdrop-filter:blur(20px);
-
-        border-bottom:1px solid rgba(255,255,255,.08);
-
-        box-shadow:0 24px 48px rgba(0,0,0,.4);
-
-        opacity:0;
-
-        visibility:hidden;
-
-        transform:translateY(-8px);
-
-        /* Cierre más rápido que la apertura */
-        transition:
-            opacity 150ms ease,
-            transform 150ms var(--ease-out),
-            visibility 0s linear 150ms;
-
-    }
-
-    .nav-menu.active{
-
-        opacity:1;
-
-        visibility:visible;
-
-        transform:none;
-
-        transition:
-            opacity var(--dur) ease,
-            transform var(--dur) var(--ease-out),
-            visibility 0s;
-
-    }
-
-    .nav-menu li + li{
-
-        border-top:1px solid rgba(255,255,255,.06);
-
-    }
-
-    /* Objetivos táctiles de 48px+ */
-    .nav-menu a{
-
-        display:block;
-
-        padding:14px 4px;
-
-        font-size:1.05rem;
-
-    }
-
-    .nav-menu a::after{
-
-        display:none;
-
-    }
-
-    .nav-menu a[aria-current="true"]{
-
-        color:var(--accent);
-
-    }
-
-    .hero-buttons .btn-whatsapp,
-    .hero-buttons .btn-secondary{
-
-        flex:1 1 200px;
-
-    }
-
-}
-
-/*=========================================
-            ≤ 560px — móvil chico
-=========================================*/
-
-@media (max-width:560px){
-
+/* Comparación en celular: una tarjeta por fila, con FRANCO siempre visible */
+@media (max-width:700px){
+ .cmp{overflow:visible!important;border:0!important;border-radius:0!important}
+ .cmp table{min-width:0!important}
+ .cmp thead{display:none}
+ .cmp tbody,.cmp tbody tr{display:block}
+ .cmp tbody tr{border:1px solid #1E293B!important;border-radius:16px;margin-bottom:12px;overflow:hidden;background:#0B1120}
+ .cmp tbody th{display:block;padding:14px 16px 6px!important;font-size:16px}
+ .cmp tbody td{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:baseline;padding:7px 16px!important;border:0!important;background:none!important;font-size:14px}
+ .cmp tbody td::before{content:attr(data-label);color:#64748B;font-size:12px;line-height:1.3}
+ .cmp tbody td:last-child{display:block;background:#0F1B3D!important;border-top:1px solid #1E3A8A!important;margin-top:6px;padding:12px 16px!important;color:#fff;font-size:15px}
+ .cmp tbody td:last-child::before{display:block;margin-bottom:6px;color:#93C5FD;font-weight:600}
+ .cmp-row,.cmp-cell,.cmp-scan{display:none!important}
+ html .cmp.is-hover tbody tr:not(.on){opacity:1!important}
+ .cmp tbody tr.on{border-color:#2563FF!important}
 }

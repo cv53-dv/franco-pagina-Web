@@ -1,5 +1,6 @@
 // Analítica con Umami (sin cookies): cuenta los clics a WhatsApp según el
-// botón que se usó. Cada enlace a wa.me lleva data-wa="<ubicación>".
+// botón que se usó. Cada enlace a wa.me lleva data-ubicacion="<ubicación>"
+// (data-wa no sirve para esto: elige el mensaje prellenado según la región).
 // Umami se carga desde index.html; si no cargó (bloqueador, desarrollo
 // local o ID sin configurar), estas funciones no hacen nada.
 
@@ -28,7 +29,7 @@ function onLinkActivate(event){
 
     if (!link) return;
 
-    trackWhatsApp(link.dataset.wa || "sin-etiqueta");
+    trackWhatsApp(link.dataset.ubicacion || "sin-etiqueta");
 
 }
 

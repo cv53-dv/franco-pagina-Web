@@ -5,6 +5,60 @@ Lo más reciente va arriba.
 
 ---
 
+## 22 de diciembre de 2026
+
+### Hecho
+
+**El mockup definitivo pasó al sitio real** (`frontend/`). El contenido, los
+precios, las secciones y las animaciones son los del mockup; el sitio sigue
+armándose con `npm run build`.
+
+- **Contenido nuevo:** inicio con precio de lanzamiento, «¿Te pasa alguna de
+  estas?», Precios (por región, en Gs. o US$, con calculadora), Mantenimiento,
+  Sistemas a medida, Comparativa, Proyectos con presentaciones de 1 minuto
+  (Celler, Valida, LexData), Proceso, Sobre mí con foto, Preguntas frecuentes,
+  Contacto y pie. Selector de idioma ES/EN.
+- **Testimonios:** la sección está en el HTML pero oculta (`hidden`) hasta
+  tener frases reales.
+- **Datos de contacto:** WhatsApp +595 992 085 275 y Facebook
+  `facebook.com/francodigitastudio` en todo el sitio, la 404 y los datos
+  estructurados (`sameAs` con Instagram, TikTok y Facebook).
+- **Formulario:** cada dato va en su propia línea del mensaje de WhatsApp.
+- **Imágenes:** las 23 que el mockup llevaba dentro del HTML ahora son archivos
+  en `assets/img/` y `assets/proyectos/`. El HTML pasó de 2,4 MB a 75 KB.
+  Las que están más abajo se cargan al acercarse (`loading="lazy"`).
+- **Archivos:**
+
+  | CSS | JS |
+  |---|---|
+  | `base`, `hero`, `portadas`, `precios`, `presentaciones`, `movimiento`, `efectos`, `marca`, `secciones`, `foto`, `interactivos`, `menu-redes`, `responsive` | `contacto`, `visor-proyectos`, `presentaciones`, `precios`, `idioma-region`, `animaciones`, `fondo`, `efectos-clic`, `logo`, `foto`, `comparativa`, `preguntas`, `menu` |
+
+  Se borraron los archivos del diseño anterior (quedan en el historial de git)
+  y las capturas viejas (Elite Gym, Nova Consulting, Restaurant Booking, Wicomm).
+- **Quitado del mockup:** el interruptor «Animaciones · solo en el mockup». Para
+  apagar todo el movimiento alcanza con la clase `fx-off` en `<html>`.
+- **Fuentes:** Playfair Display (solo en la presentación de Celler) ahora es
+  local, igual que Inter y Space Grotesk. Sin Google Fonts.
+- **Accesibilidad:** enlace «Saltar al contenido» y las secciones dentro de
+  `<main>`.
+- **Analítica:** cada enlace a WhatsApp lleva `data-ubicacion` (ver la tabla
+  en `DEPLOY.md`). El formulario manda `contacto-formulario` con el tipo.
+- **Imagen para compartir** (`og-image.jpg`): «Páginas web, tiendas online y
+  sistemas · Desde Gs. 350.000».
+- **Página 404** con el diseño nuevo. Favicon: la F nueva
+  (`assets/img/favicon-f.png`); se quitó `favicon.svg`.
+- **Probado:** sin errores en la consola; todas las imágenes y fuentes cargan;
+  el formulario, el cambio de idioma y las presentaciones funcionan; a 390 px de
+  ancho no hay desplazamiento horizontal.
+
+### Pendiente
+
+- Confirmar el nombre de la página de Facebook (`francodigitastudio`, sin «l»).
+- Testimonios reales para mostrar la sección.
+- Dominio, correo y publicación (sin cambios).
+
+---
+
 ## 3 de noviembre de 2026
 
 ### Hecho

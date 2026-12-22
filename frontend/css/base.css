@@ -1,0 +1,16 @@
+/* ==========================================
+   BASE
+   (venido del mockup definitivo)
+========================================== */
+
+body{margin:0;background:#050816}
+a{color:#93C5FD}a:hover{color:#BFDBFE}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;color:#fff;letter-spacing:-0.02em}
+p{margin:0}
+.ph{color:#FBBF24;font-weight:600}
+html{scroll-behavior:smooth}*{box-sizing:border-box}@media (max-width:640px){h1{font-size:40px!important}h2{font-size:32px!important}}
+
+/* Saltar al contenido (teclado y lectores de pantalla) */
+.skip-link{position:absolute;left:16px;top:-100px;z-index:100;padding:12px 20px;border-radius:12px;background:#2563FF;color:#fff;font:600 15px Inter,sans-serif;text-decoration:none;transition:top .2s ease}
+.skip-link:focus{top:16px;outline:2px solid #fff;outline-offset:2px;color:#fff}
+

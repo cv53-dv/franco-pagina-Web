@@ -1,5 +1,11 @@
 # DESIGN SYSTEM
 
+> **Desde el 22/12/2026 el sitio usa el diseño del mockup definitivo**
+> (`mockup-rediseno-franco.html`). Los colores y tipografías de abajo siguen
+> valiendo; los componentes ahora están en `frontend/css/` con un archivo por
+> parte de la página (ver `AVANCES.md`). Las menciones a archivos como
+> `hero-proof.css` son del diseño anterior.
+
 ## Filosofía
 
 FRANCO — Digital Studio combina minimalismo, tecnología y elegancia.
