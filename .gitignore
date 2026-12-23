@@ -32,3 +32,17 @@ npm-debug.log*
 
 # Contenido para redes (solo en esta computadora, no se sube a GitHub)
 redes-sociales/
+
+# Material de trabajo local (no se sube: el repositorio es publico)
+/mi foto.png
+/logo1.png
+/logo2.png
+/logo1-digital-studio.png
+/logo1-digital-studio-transparente.png
+/mockup-rediseno-franco.html
+/FRANCO Digital Studio cambios, pendientes y recomendaciones.md
+/Claude outputs/
+/showcase-celler/
+/showcase-valida/
+/showcase - lexdata/
+/.claude/skills/
