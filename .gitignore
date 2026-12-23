@@ -29,3 +29,6 @@ npm-debug.log*
 # Temporales
 *.tmp
 *.bak
+
+# Contenido para redes (solo en esta computadora, no se sube a GitHub)
+redes-sociales/
