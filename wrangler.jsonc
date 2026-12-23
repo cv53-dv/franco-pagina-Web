@@ -1,0 +1,15 @@
+// Configuración de Cloudflare Workers (sitio estático, sin código de servidor).
+// Cloudflare la usa al publicar con `npx wrangler deploy` después de `npm run build`.
+{
+  "name": "franco-pagina-web",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    // Se publica la carpeta frontend/ tal cual; frontend/.assetsignore excluye lo que no hace falta
+    "directory": "./frontend",
+    // Las direcciones que no existen muestran frontend/404.html con estado 404
+    "not_found_handling": "404-page"
+  },
+  // Dirección de prueba *.workers.dev: se puede apagar cuando el dominio esté activo
+  "workers_dev": true,
+  "preview_urls": true
+}

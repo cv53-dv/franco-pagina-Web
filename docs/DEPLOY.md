@@ -8,7 +8,21 @@ Elegí una:
 
 ---
 
-## Opción A — Cloudflare Pages (la elegida: el dominio está en Cloudflare)
+## Publicación actual: Cloudflare Workers (23/12/2026)
+
+El sitio quedó publicado como **Worker** (`franco-pagina-web`), conectado al repo:
+cada push a `main` corre `npm run build` y después `npx wrangler deploy`.
+
+- Configuración: `wrangler.jsonc` (publica `frontend/` y usa `404.html` para
+  las direcciones que no existen). `frontend/.assetsignore` deja afuera `css/`,
+  `js/` y los `.map`. `frontend/_headers` se aplica igual que en Pages.
+- Dirección de prueba: `https://franco-pagina-web.cv5358821.workers.dev`.
+- Dominio: en el Worker → **Settings → Domains & Routes → Add → Custom domain** →
+  `francodigitalstudio.com`. Para `www`, igual que abajo: registro DNS con proxy +
+  Redirect Rule «Redirect from WWW to root».
+- Si un build falla, sigue publicada la versión anterior.
+
+## Opción A — Cloudflare Pages (alternativa)
 
 El dominio `francodigitalstudio.com` se compró en Cloudflare el 23/12/2026.
 El hosting de Pages es gratis para este sitio porque es 100% estático.

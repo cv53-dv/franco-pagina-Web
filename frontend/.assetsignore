@@ -1,0 +1,4 @@
+# No se publican: fuentes sin empaquetar (el sitio usa dist/) y mapas de depuración
+css/
+js/
+*.map
