@@ -8,17 +8,45 @@ Elegí una:
 
 ---
 
-## Opción A — Cloudflare Pages (recomendada si el dominio está en Cloudflare)
+## Opción A — Cloudflare Pages (la elegida: el dominio está en Cloudflare)
 
-1. Subí el repositorio a GitHub (o GitLab).
-2. En el panel de Cloudflare → **Workers & Pages** → **Create application** → **Pages** →
-   **Connect to Git** → elegí el repo.
-3. Configuración de build:
+El dominio `francodigitalstudio.com` se compró en Cloudflare el 23/12/2026.
+El hosting de Pages es gratis para este sitio porque es 100% estático.
+
+### 1. Crear el proyecto
+
+1. Panel de Cloudflare → **Workers & Pages** → **Create** (o **Create application**).
+2. Elegí **Pages** (no Workers). Si el asistente abre Workers, buscá el enlace
+   «¿Querés usar Pages?» / *Looking to deploy Pages?*.
+3. **Connect to Git** → autorizá a Cloudflare en GitHub **solo para el repo
+   `franco-pagina-Web`** → elegí el repo y la rama `main`.
+4. Configuración de build:
    - **Framework preset:** None
    - **Build command:** `npm run build`
    - **Build output directory:** `frontend`
-4. Deploy. Cloudflare lee `frontend/_headers` automáticamente.
-5. **Custom domains** → agregá `francodigitalstudio.com` y `www.francodigitalstudio.com`.
+   - La versión de Node sale de `.node-version` (24). No hace falta `NODE_VERSION`.
+5. **Save and Deploy**. Queda publicado en `<proyecto>.pages.dev`: revisalo ahí
+   antes de conectar el dominio. Cloudflare lee `frontend/_headers` solo.
+
+Desde ahí, cada `git push` a `main` vuelve a publicar el sitio.
+
+### 2. Conectar el dominio
+
+1. En el proyecto → **Custom domains** → **Set up a custom domain** →
+   `francodigitalstudio.com` (sin www). Como el dominio está en la misma cuenta,
+   Cloudflare crea el registro DNS y el certificado https solo.
+2. **www → sin www:** no agregues `www` como dominio del proyecto. En cambio:
+   - **DNS → Records → Add record:** tipo `CNAME`, nombre `www`, destino
+     `francodigitalstudio.com`, **Proxied** (nube naranja).
+   - **Rules → Redirect Rules → Create rule → plantilla «Redirect from WWW to root»**,
+     con código **301** y conservando la ruta.
+
+### 3. Correo `soporte@`
+
+**Email → Email Routing → Get started**: dirección `soporte`, destino tu correo
+personal (hay que confirmarlo desde el mail que manda Cloudflare). Cloudflare
+agrega los registros MX solo. Solo reenvía: para responder *como* `soporte@`
+hace falta una casilla real (Google Workspace, Zoho, etc.).
 
 ---
 

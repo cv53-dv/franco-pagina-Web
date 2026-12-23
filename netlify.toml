@@ -5,7 +5,7 @@
   publish = "frontend"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "24"
 
 # Redirige el dominio con www al apex (ajustar el dominio real cuando exista)
 # [[redirects]]
